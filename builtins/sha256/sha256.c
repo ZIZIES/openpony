@@ -13,8 +13,9 @@
 *********************************************************************/
 
 /*************************** HEADER FILES ***************************/
-#include <stdlib.h>
-#include <memory.h>
+// changed by the goat zizies beacuse openpony doesnt have normal libc
+// tbh im too lazy to add it
+#include "basic.h"
 #include "sha256.h"
 
 /****************************** MACROS ******************************/
