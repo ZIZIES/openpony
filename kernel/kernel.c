@@ -13,7 +13,7 @@ void kmain(void) {
     kset_cursor(bda[0x51], bda[0x50]);
 
     klog(LOG_OK,   "kernel: entered long mode (paging on, 1 GiB identity map)");
-    klog(LOG_OK,   "console: vga text 80x50 + serial com1");
+    klog(LOG_OK,   "console: vga text 80x28 + serial com1");
 
     sysinfo_init();
     klog(LOG_INFO, "cpu: %s (%s)", sysinfo_cpu_brand(), sysinfo_cpu_vendor());
