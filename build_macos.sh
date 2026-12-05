@@ -1,2 +1,2 @@
 #!/bin/bash
-make clean && make CC=x86_64-elf-gcc && qemu-system-x86_64 -drive format=raw,file=disk.img -serial stdio -no-reboot
+make clean && make CC=x86_64-elf-gcc LD=x86_64-elf-ld OBJCOPY=x86_64-elf-objcopy && qemu-system-x86_64 -drive format=raw,file=disk.img -display cocoa,zoom-to-fit=on -serial stdio -no-reboot

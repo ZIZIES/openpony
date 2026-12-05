@@ -1,8 +1,10 @@
-CC     = gcc
-CFLAGS = -ffreestanding -fno-stack-protector -fno-pic -fno-pie \
-         -mno-red-zone -mno-sse -mno-mmx -mno-80387 \
-         -fno-tree-loop-distribute-patterns \
-         -O2 -Wall -Wextra -Wno-array-bounds
+CC      = gcc
+LD      = ld
+OBJCOPY = objcopy
+CFLAGS  = -ffreestanding -fno-stack-protector -fno-pic -fno-pie \
+          -mno-red-zone -mno-sse -mno-mmx -mno-80387 \
+          -fno-tree-loop-distribute-patterns \
+          -O2 -Wall -Wextra -Wno-array-bounds
 
 HDRS := $(wildcard include/*.h)
 
@@ -61,8 +63,8 @@ build/builtins.o: build/builtins.c $(HDRS)
 build/bf/%.o: builtins/%.c $(HDRS)
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -Iinclude -c $< -o $@.raw
-	objcopy --redefine-sym main=$*_main $@.raw $@.ren
-	objcopy -G $*_main $@.ren $@
+	$(OBJCOPY) --redefine-sym main=$*_main $@.raw $@.ren
+	$(OBJCOPY) -G $*_main $@.ren $@
 	rm -f $@.raw $@.ren
 
 # builtins/NAME/*.c -> build/bd/NAME.o (all files linked into one object first)
@@ -72,18 +74,18 @@ build/bd/%.o: $$(wildcard builtins/$$*/*.c) $$(wildcard builtins/$$*/*.h) $(HDRS
 	set -e; for f in builtins/$*/*.c; do \
 	  $(CC) $(CFLAGS) -Iinclude -Ibuiltins/$* -c $$f -o build/bd/$*/$$(basename $$f .c).o; \
 	done
-	ld -r -o $@.raw build/bd/$*/*.o
-	objcopy --redefine-sym main=$*_main $@.raw $@.ren
-	objcopy -G $*_main $@.ren $@
+	$(LD) -r -o $@.raw build/bd/$*/*.o
+	$(OBJCOPY) --redefine-sym main=$*_main $@.raw $@.ren
+	$(OBJCOPY) -G $*_main $@.ren $@
 	rm -f $@.raw $@.ren
 
 build/kernel.elf: build/entry.o $(KOBJ) $(LOBJ) $(BOBJ) build/builtins.o kernel/linker.ld
-	ld -T kernel/linker.ld -o $@ build/entry.o $(KOBJ) $(LOBJ) $(BOBJ) build/builtins.o
+	$(LD) -T kernel/linker.ld -o $@ build/entry.o $(KOBJ) $(LOBJ) $(BOBJ) build/builtins.o
 
 build/kernel.bin: build/kernel.elf
-	objcopy -O binary $< $@
-	@test $$(stat -c %s $@) -le 32768 || { echo "kernel is bigger than 32 KiB (64 sectors): raise the sector count in canterlot/stage2.asm (kdap) and here"; rm -f $@; exit 1; }
-	truncate -s 32768 $@
+	$(OBJCOPY) -O binary $< $@
+	@test $$(wc -c < $@) -le 32768 || { echo "kernel is bigger than 32 KiB (64 sectors): raise the sector count in canterlot/stage2.asm (kdap) and here"; rm -f $@; exit 1; }
+	dd if=/dev/null of=$@ bs=1 seek=32768 count=0 2>/dev/null
 
 disk.img: build/stage1.bin build/stage2.bin build/kernel.bin
 	cat build/stage1.bin build/stage2.bin build/kernel.bin > $@
