@@ -3,9 +3,11 @@
 #include "log.h"
 #include "shell.h"
 #include "sysinfo.h"
+#include "idt.h"
 
 void kmain(void) {
     serial_init();
+    idt_init();
 
     /* continue the log right where canterlot's bios text stopped:
        the bios keeps the cursor (col, row) in its data area at 0x450 */

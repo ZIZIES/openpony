@@ -1,3 +1,7 @@
+#ifndef IDT
+
+#include "types.h"
+
 struct idt_entry {
     u16 handler_addr_low;
     u16 seg_selector;
@@ -14,3 +18,7 @@ struct idt_ptr {
 } __attribute__((packed)) ;
 
 void idt_init();
+
+#define IDT
+
+#endif
