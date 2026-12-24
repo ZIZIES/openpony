@@ -2,7 +2,7 @@ openpony contributors
 
 zion (ZIZIES / Pinkamena Diane Pie)
     main maintainer, kernel, boot, builtins, idt, sha256 port,
-    testing, reviewing AI work
+    testing, .bss zero, IDT,  reviewing AI work
 
 claude (anthropic)
     massive help: kernel, boot, builtins, keyboard polling, libc,
