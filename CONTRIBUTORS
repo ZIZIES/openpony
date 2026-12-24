@@ -1,4 +1,16 @@
-zion - zizies (pinkamena diane pie) | main maintainer
-claude - massive help
+openpony contributors
 
-mason - emotional support i guess (he actually wont do anything, too busy with ai slop mobile games)
+zion (ZIZIES / Pinkamena Diane Pie)
+    main maintainer, kernel, boot, builtins, idt, sha256 port,
+    testing, reviewing AI work
+
+claude
+    massive help: kernel, boot, builtins, keyboard polling, libc,
+    build system, macos build, website, readme
+
+brad conte
+    original sha256 code (github.com/B-Con/crypto-algorithms)
+
+mason
+    emotional support i guess
+    (he actually wont do anything, too busy with ai slop mobile games)
