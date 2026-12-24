@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>openpony</title>
+<meta name="claude:search" content="Home page for openpony, a small x86-64 operating system written in NASM and C. Has a working copy of its shell to type in, build steps, a boot and disk layout breakdown, and a filterable news list for Linux, FreeBSD, OpenBSD, NetBSD and DragonFly BSD. Blue VGA text-mode look, laid out like a classic BSD project site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c18);--ink:light-dark(#14142b,#e6e6f0);--dim:light-dark(#55556e,#a3a3bd);--line:light-dark(#d5d5e2,#2c2c46);--link:light-dark(#0000a8,#9db4ff);--hot:light-dark(#b0008f,#ff7dff);--soft:light-dark(#eeeef8,#17172b);--blue:#0000a8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+section{padding-block:clamp(32px,4.5vw,60px)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;font-weight:600;margin-bottom:18px}
+h3{font-size:18px;line-height:1.3;font-weight:600}
+a{color:var(--link)}a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,monospace}
+code{overflow-wrap:anywhere;font-size:.93em}
+pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.55}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--dim)}
+.dim{color:var(--dim)}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top a{color:#fff}
+.top nav{display:flex;flex-wrap:wrap;column-gap:26px}
+.top nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.top nav a:hover{text-decoration:underline;color:#ff57ff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(20px,3vw,40px) clamp(32px,4.5vw,60px)}
+.hero svg{display:block;width:100%;max-width:470px;height:auto}
+.hero h1{margin-bottom:22px}
+.hero p{font-size:18px;max-width:34em}
+.hero .st{font-size:16px;margin-top:14px;color:#d3d3ff}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.go a{display:flex;align-items:center;min-height:44px;padding:0 20px;text-decoration:none;font-weight:600;border:2px solid #fff}
+.go a:first-child{background:#fff;color:var(--blue)}
+.go a:hover{background:#ff57ff;border-color:#ff57ff;color:#14142b}
+.scr{background:#000;color:#a8a8a8;border:2px solid #a8a8a8;padding:14px 16px;height:clamp(380px,46vw,500px);overflow-y:auto;font:14px/1.45 "IBM Plex Mono",ui-monospace,monospace;cursor:text}
+.scr div{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.45em}
+.scr form{display:flex;gap:1ch}
+.scr input{flex:1;background:none;border:0;padding:0;margin:0;color:#a8a8a8;caret-color:#fff;font:inherit;font-size:16px;line-height:1.3;outline:none}
+.scr form:focus-within{box-shadow:0 1px 0 #ff57ff}
+.scr button{background:#000;color:#fff;border:2px solid #a8a8a8;min-height:44px;padding:0 16px;margin-top:10px}
+.g{color:#57ff57}.c{color:#57ffff}.r{color:#ff5757}.y{color:#ffff57}.p{color:#ff57ff}
+.cap{font-size:14px!important;color:#d3d3ff;margin-top:8px;max-width:none!important}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:400px}.scr{height:400px;font-size:13px}}
+</style>
+<header class="top">
+<div class="in">
+<nav aria-label="Site">
+<a href="#news">News</a><a href="#get">Get it</a><a href="#boot">How it boots</a><a href="#status">Status</a><a href="#programs">Write a program</a><a href="#events">Events</a><a href="https://github.com/ZIZIES/openpony">Source</a>
+</nav>
+<div class="hero">
+<div>
+<h1><svg viewBox="0 4 71 10" role="img" aria-label="openpony" shape-rendering="crispEdges">
+<path fill="#ff5757" d="M1 5h5v1h-5zM0 6h2v1h-2zM5 6h2v1h-2zM0 7h2v1h-2zM5 7h2v1h-2zM0 8h2v1h-2zM5 8h2v1h-2zM0 9h2v1h-2zM5 9h2v1h-2zM1 10h5v1h-5zM46 5h5v1h-5zM45 6h2v1h-2zM50 6h2v1h-2zM45 7h2v1h-2zM50 7h2v1h-2zM45 8h2v1h-2zM50 8h2v1h-2zM45 9h2v1h-2zM50 9h2v1h-2zM46 10h5v1h-5z"/>
+<path fill="#ffff57" d="M9 5h2v1h-2zM12 5h3v1h-3zM10 6h2v1h-2zM14 6h2v1h-2zM10 7h2v1h-2zM14 7h2v1h-2zM10 8h2v1h-2zM14 8h2v1h-2zM10 9h5v1h-5zM10 10h2v1h-2zM10 11h2v1h-2zM9 12h4v1h-4zM54 5h2v1h-2zM57 5h3v1h-3zM55 6h2v1h-2zM59 6h2v1h-2zM55 7h2v1h-2zM59 7h2v1h-2zM55 8h2v1h-2zM59 8h2v1h-2zM55 9h2v1h-2zM59 9h2v1h-2zM55 10h2v1h-2zM59 10h2v1h-2z"/>
+<path fill="#57ff57" d="M19 5h5v1h-5zM18 6h2v1h-2zM23 6h2v1h-2zM18 7h7v1h-7zM18 8h2v1h-2zM18 9h2v1h-2zM23 9h2v1h-2zM19 10h5v1h-5zM63 5h2v1h-2zM68 5h2v1h-2zM63 6h2v1h-2zM68 6h2v1h-2zM63 7h2v1h-2zM68 7h2v1h-2zM63 8h2v1h-2zM68 8h2v1h-2zM64 9h6v1h-6zM68 10h2v1h-2zM67 11h2v1h-2zM63 12h5v1h-5z"/>
+<path fill="#57ffff" d="M27 5h2v1h-2zM30 5h3v1h-3zM28 6h2v1h-2zM32 6h2v1h-2zM28 7h2v1h-2zM32 7h2v1h-2zM28 8h2v1h-2zM32 8h2v1h-2zM28 9h2v1h-2zM32 9h2v1h-2zM28 10h2v1h-2zM32 10h2v1h-2z"/>
+<path fill="#ff57ff" d="M36 5h2v1h-2zM39 5h3v1h-3zM37 6h2v1h-2zM41 6h2v1h-2zM37 7h2v1h-2zM41 7h2v1h-2zM37 8h2v1h-2zM41 8h2v1h-2zM37 9h5v1h-5zM37 10h2v1h-2zM37 11h2v1h-2zM36 12h4v1h-4z"/>
+</svg></h1>
+<p>A small x86-64 operating system in NASM and C, with its own bootstrapper. Pid 0 is a shell on a tty. There is no separate userspace.</p>
+<p class="st">0.0.1, not finished. Runs in QEMU.</p>
+<div class="go"><a href="#get">Build it</a><a href="https://github.com/ZIZIES/openpony">Source on GitHub</a></div>
+</div>
+<div>
+<div class="scr" id="scr"><div id="out" role="log" aria-label="openpony shell output"></div>
+<form id="sh"><label for="cmd">&gt;</label><input id="cmd" maxlength="127" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Shell command"></form></div>
+<p class="cap">Boot log from a real QEMU run, memory map trimmed. The shell here is a copy in JavaScript. Try <code>help</code>.</p>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.fil button,.more,.cp{min-height:44px;padding:0 16px;background:none;color:var(--ink);border:1px solid var(--dim)}
+.fil button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fil button:hover,.more:hover,.cp:hover{border-color:var(--hot);color:var(--hot)}
+.fil button[aria-pressed=true]:hover{color:#fff}
+#feed,#proj{list-style:none}
+#feed li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+#feed a{font-weight:600;font-size:17px;line-height:1.35}
+#feed time,#proj time{color:var(--dim);font-size:15px;line-height:1.6}
+#feed p{color:var(--dim);max-width:62ch}
+#feed .src{color:var(--ink);font-size:15px}
+.more{margin-top:16px}
+#proj li{padding:12px 0;border-bottom:1px solid var(--line)}
+#proj p{color:var(--dim)}
+.rel{margin-top:40px}.rel h2{font-size:24px}
+.rel td:nth-child(2){font-weight:600;font-variant-numeric:tabular-nums}
+.rel td:last-child,.rel th:last-child{padding-right:0;white-space:nowrap}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#feed li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="news"><div class="in two">
+<div>
+<h2>Linux and BSD news</h2>
+<div class="fil" id="fil" role="group" aria-label="Filter news"></div>
+<ul id="feed"><li>Loading news.json</li></ul>
+<button class="more" id="more" hidden>Show older</button>
+<p class="dim" id="upd" style="margin-top:16px"></p>
+</div>
+<aside>
+<h2>openpony news</h2>
+<ul id="proj"></ul>
+<p style="margin-top:14px"><a href="https://github.com/ZIZIES/openpony/commits">All commits</a></p>
+<div class="rel"><h2>Current releases</h2>
+<table><thead><tr><th>System</th><th>Version</th><th>Date</th></tr></thead><tbody id="rel"></tbody></table></div>
+</aside>
+</div></section>
+
+<style>
+.soft{background:var(--soft)}
+.code{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;background:#000;color:#d6d6d6;padding:16px;margin-top:22px}
+.code .cp{color:#fff;border-color:#a8a8a8}
+.code .cp:hover{color:#ff57ff;border-color:#ff57ff}
+#get td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:600px){#get thead{display:none}#get tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}#get td{border:0;padding:2px 0}}
+</style>
+<section id="get" class="soft"><div class="in">
+<h2>Get openpony</h2>
+<table><thead><tr><th>Build on</th><th>Install first</th><th>Then run</th></tr></thead><tbody>
+<tr><td>Void Linux</td><td><code>sudo xbps-install -S base-devel git nasm qemu</code></td><td><code>make run</code></td></tr>
+<tr><td>Debian, Ubuntu</td><td><code>sudo apt install build-essential git nasm qemu-system-x86 qemu-system-gui</code></td><td><code>make run</code></td></tr>
+<tr><td>macOS</td><td><code>brew install nasm qemu x86_64-elf-gcc x86_64-elf-binutils</code></td><td><code>./build_macos.sh</code></td></tr>
+</tbody></table>
+<div class="code"><pre id="c1">git clone https://github.com/ZIZIES/openpony.git
+cd openpony
+make run</pre><button class="cp" data-for="c1">Copy</button></div>
+<p style="margin-top:14px;max-width:68ch">This builds <code>disk.img</code> and opens it in a QEMU window. Serial output goes to the terminal you ran it from.</p>
+</div></section>
+
+<style>
+.disk{display:flex;height:84px;margin-bottom:10px}
+.disk div{display:flex;align-items:center;padding-left:16px;font-weight:600}
+.disk .a{padding:0;width:1.45%;background:#d40000}.disk .b{padding:0;width:5.8%;background:#e6c800}
+.disk .k{width:36.4%;background:var(--blue);color:#fff}.disk .f{flex:1;background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);border:1px solid var(--line)}
+.disk .f span{background:var(--bg);padding:2px 10px;font-weight:400}
+.key{display:flex;flex-wrap:wrap;gap:4px 26px;list-style:none;margin-bottom:30px}
+.key i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px clamp(24px,3vw,44px)}
+.steps li{border-top:4px solid var(--blue);padding-top:12px}
+.steps .file{display:block;color:var(--dim);margin-bottom:6px}
+@media(max-width:600px){.disk .f span{font-size:14px}}
+</style>
+<section id="boot"><div class="in">
+<h2>The whole disk is 35,328 bytes</h2>
+<div class="disk" role="img" aria-label="disk.img layout: stage 1 is 512 bytes, stage 2 is 2,048 bytes, the kernel slot is 32,768 bytes with about 13.9 KB used"><div class="a"></div><div class="b"></div><div class="k">Kernel</div><div class="f"><span>Free</span></div></div>
+<ul class="key"><li><i style="background:#d40000"></i>Stage 1, 512 bytes</li><li><i style="background:#e6c800"></i>Stage 2, 2,048 bytes</li><li><i style="background:#0000a8"></i>Kernel, about 13.9 KB of a 32 KB slot</li></ul>
+<ol class="steps">
+<li><h3>Stage 1</h3><code class="file">canterlot/stage1.asm</code>The BIOS puts this sector at 0x7C00. It switches the screen to the 8x14 font and loads the next four sectors to 0x7E00.</li>
+<li><h3>Stage 2</h3><code class="file">canterlot/stage2.asm</code>Turns on A20, saves the BIOS memory map at 0x5000 and loads the kernel to 0x10000. Then protected mode, paging, long mode.</li>
+<li><h3>Kernel entry</h3><code class="file">kernel/entry.asm</code>Sets the stack to 0x90000, zeroes <code>.bss</code> and calls <code>kmain</code>. The first 1 GiB is identity mapped with 2 MiB pages.</li>
+<li><h3>Shell</h3><code class="file">kernel/shell.c</code>Reads a line, splits it on spaces and calls the matching function through a pointer in the command table.</li>
+</ol>
+</div></section>
+
+<style>
+.st2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.st2 h3{font-size:22px;margin-bottom:8px}
+.st2 ul{list-style:none}.st2 li{padding:9px 0;border-bottom:1px solid #4a4ad0}
+.st2 .no li{color:#d3d3ff}
+#status{background:var(--blue);color:#fff}
+@media(max-width:600px){.st2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="status"><div class="in">
+<h2>Status</h2>
+<div class="st2">
+<div><h3>Works</h3><ul><li>BIOS boot to a 64-bit C kernel</li><li>80x28 color text and serial output</li><li>PS/2 keyboard</li><li>Shell with arguments</li><li>Small libc: printf, strings, atoi</li><li>Power off in QEMU</li></ul></div>
+<div class="no"><h3>Not yet</h3><ul><li>Interrupts. The keyboard is polled.</li><li>Memory allocator</li><li>Filesystem. Nothing is saved.</li><li>Loading programs from disk</li><li>Power off on real hardware</li><li>rainbowdash, which needs a font with braille</li></ul></div>
+</div></div></section>
+
+<style>
+.prog{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.prog .code{margin:0}.prog p+p{margin-top:14px}
+@media(max-width:860px){.prog{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="programs"><div class="in prog">
+<div><h2>Write a program</h2>
+<p>Drop a C file in <code>builtins/</code> and build. The file name is the command name, so <code>greet.c</code> becomes <code>greet</code>. The <code>// help:</code> line is what <code>help</code> prints.</p>
+<p>Bigger programs get a folder with a <code>main.c</code> in it, like <code>builtins/sha256/</code>.</p>
+<p>Everything you can call is in <a href="https://github.com/ZIZIES/openpony/blob/main/include/basic.h">include/basic.h</a>.</p></div>
+<div class="code"><pre id="c2">// help: say hi to someone
+#include "basic.h"
+
+int main(int argc, char *argv[]) {
+    set_color(COLOR_PINK);
+    printf("hi %s\n", argc > 1 ? argv[1] : "stranger");
+    set_color(COLOR_GREY);
+    return 0;
+}</pre><button class="cp" data-for="c2">Copy</button></div>
+</div></section>
+
+<style>
+.ev{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px clamp(24px,3vw,44px)}
+.ev b{display:block;font-size:22px;line-height:1.3}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--dim)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section id="events" class="soft"><div class="in">
+<h2>Upcoming events</h2>
+<ul class="ev">
+<li><span class="dim">January 2027</span><b>FOSDEM '27</b>Brussels, Belgium</li>
+<li><span class="dim">March 2027</span><b>AsiaBSDCon 2027</b>Tokyo, Japan</li>
+<li><span class="dim">July 2027</span><b>BSDCan 2027</b>Vancouver, Canada</li>
+<li><span class="dim">September 2027</span><b>EuroBSDcon 2027</b>Bratislava, Slovakia</li>
+</ul>
+<p style="margin-top:20px">Dates from the <a href="https://www.netbsd.org/">NetBSD events list</a>.</p>
+</div></section>
+</main>
+<footer><div class="in"><span>openpony is not affiliated with any project in the news list.</span><span><a href="https://github.com/ZIZIES/openpony/blob/main/LICENSE">BSD 2-Clause license</a> &nbsp; <a href="https://github.com/ZIZIES/openpony/issues">Report a bug</a></span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+
+/* shell */
+const out=$('out'),scr=$('scr'),form=$('sh'),cmd=$('cmd');
+const line=(...parts)=>{const d=el('div');for(const p of parts)d.append(Array.isArray(p)?el('span',p[0],p[1]):p);out.append(d)};
+const log=(lv,t)=>line('[ ',[lv,lv===' ok '?'g':'c'],' ] ',t);
+const boot=()=>{
+  out.textContent='';
+  line('canterlot 0.1 - openpony bootstrapper');line('');
+  log(' ok ','stage 1: stage 2 loaded from disk (lba 1, 4 sectors)');
+  log(' ok ','stage 2: a20 gate enabled');
+  log(' ok ','stage 2: memory map read (bios e820)');
+  log(' ok ','stage 2: kernel loaded at 0x10000 (64 sectors)');
+  log(' ok ','kernel: entered long mode (paging on, 1 GiB identity map)');
+  log(' ok ','console: vga text 80x28 + serial com1');
+  log('info','cpu: QEMU Virtual CPU version 2.5+ (AuthenticAMD)');
+  log('info','memory: 127 MiB usable');
+  log(' ok ','keyboard: ps/2, polled');
+  log(' ok ','shell: pid 0 on tty0');
+  log('info','welcome to openpony!');line('');
+  form.hidden=false;form.style.display='';
+};
+const cmds={
+  help:['list commands',()=>{for(const k in cmds)line('  '+k.padEnd(10)+cmds[k][0])}],
+  clear:['clear the screen',()=>{out.textContent=''}],
+  echo:['print arguments',a=>line(a.join(' '))],
+  example:['',()=>{line('this is an example program!');line('example number: 33483294');line('example string/char array: ')}],
+  fetch:['system info',()=>{
+    line('  ',...[...'openpony'].map((c,i)=>[c,'rygcpryg'[i]]),' 0.0.1');line('  ---------------');
+    for(const [k,v] of [['arch','x86-64 (long mode)'],['bootstrap','canterlot'],['cpu','QEMU Virtual CPU version 2.5+'],['memory','127 MiB usable'],['display','vga text 80x28 + serial'],['shell','pid 0 tty']])line('  '+(k+':').padEnd(13)+v)}],
+  rainbowdash:['',()=>line('(a screen of garbage. the vga font has no braille)')],
+  sha256:['sha-256 of the arguments',async a=>{
+    if(!a.length)return line('usage: sha256 <text>');
+    const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(a.join(' ')));
+    line([...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''))}],
+  shutdown:['power off the machine',()=>{
+    line('shutting down...');form.style.display='none';
+    const b=el('button','Boot again');b.onclick=()=>{boot();cmd.focus({preventScroll:true})};out.append(b)}]
+};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const t=cmd.value;cmd.value='';line('> '+t);
+  const a=t.split(' ').filter(Boolean);
+  if(a.length){
+    const c=Object.hasOwn(cmds,a[0])?cmds[a[0]]:null;
+    if(c){try{await c[1](a.slice(1))}catch{line(a[0]+': not available in this browser')}}
+    else line(a[0]+': command not found');
+  }
+  scr.scrollTop=scr.scrollHeight;
+});
+scr.addEventListener('click',()=>{if(!String(getSelection()))cmd.focus({preventScroll:true})});
+boot();scr.scrollTop=scr.scrollHeight;
+
+/* copy buttons */
+for(const b of document.querySelectorAll('[data-for]'))b.onclick=async()=>{
+  try{await navigator.clipboard.writeText($(b.dataset.for).textContent);b.textContent='Copied'}catch{b.textContent='Failed'}
+  setTimeout(()=>b.textContent='Copy',1500)};
+
+/* news */
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=s=>{const [y,m,d]=s.split('-').map(Number),t=el('time',`${d} ${M[m-1]} ${y}`);t.dateTime=s;return t};
+const link=(txt,url)=>{const a=el('a',txt);if(/^https:\/\//.test(url))a.href=url;return a};
+const tags=[['all','All'],['linux','Linux'],['freebsd','FreeBSD'],['openbsd','OpenBSD'],['netbsd','NetBSD'],['dragonfly','DragonFly']];
+const FIRST=12;let news=[],tag='all',all=false;
+const draw=()=>{
+  for(const b of $('fil').children)b.setAttribute('aria-pressed',b.dataset.t===tag);
+  const hit=news.filter(n=>tag==='all'||n.tag===tag),feed=$('feed');feed.textContent='';
+  for(const n of all?hit:hit.slice(0,FIRST)){
+    const li=el('li'),d=el('div');d.append(link(n.title,n.url));
+    if(n.note)d.append(el('p',n.note));
+    d.append(el('div',n.source,'src'));li.append(day(n.date),d);feed.append(li)}
+  if(!hit.length)feed.append(el('li','Nothing here yet'));
+  $('more').hidden=all||hit.length<=FIRST;
+};
+for(const [t,l] of tags){const b=el('button',l);b.dataset.t=t;b.onclick=()=>{tag=t;all=false;draw()};$('fil').append(b)}
+$('more').onclick=()=>{all=true;draw()};
+fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  news=j.news;draw();
+  $('upd').textContent='Updated '+new Date(j.updated).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+  for(const p of j.project){const li=el('li');li.append(day(p.date),el('h3',p.title),el('p',p.note));$('proj').append(li)}
+  for(const r of j.releases){const tr=el('tr'),a=el('td');a.append(link(r.name,r.url));const c=el('td');c.append(day(r.date));tr.append(a,el('td',r.version),c);$('rel').append(tr)}
+}).catch(()=>{$('feed').textContent='';$('feed').append(el('li','news.json did not load. Opening the file directly? Run python3 -m http.server in docs/ instead.'))});
+}
+</script>
+</body>
+</html>
