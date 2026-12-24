@@ -4,7 +4,7 @@ zion (ZIZIES / Pinkamena Diane Pie)
     main maintainer, kernel, boot, builtins, idt, sha256 port,
     testing, reviewing AI work
 
-claude
+claude (anthropic)
     massive help: kernel, boot, builtins, keyboard polling, libc,
     build system, macos build, website, readme
 
