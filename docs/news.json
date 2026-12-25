@@ -1,0 +1,232 @@
+{
+ "updated": "2026-12-24T22:40Z",
+ "project": [
+  {
+   "date": "2026-12-04",
+   "title": "macOS build fixed",
+   "note": "QEMU window can be resized now too."
+  },
+  {
+   "date": "2026-11-27",
+   "title": "Kernel clears .bss before kmain",
+   "note": "Plus a build script for macOS."
+  },
+  {
+   "date": "2026-11-24",
+   "title": "New builtin: rainbowdash",
+   "note": "Prints garbage. The VGA font has no braille."
+  },
+  {
+   "date": "2026-11-05",
+   "title": "Shell works",
+   "note": "help, echo, clear, fetch and sha256. shutdown powers off QEMU."
+  },
+  {
+   "date": "2026-11-04",
+   "title": "First boot into a C kernel",
+   "note": "canterlot loads it from disk and jumps to it in long mode."
+  }
+ ],
+ "releases": [
+  {
+   "name": "Linux",
+   "version": "7.4",
+   "date": "2026-12-20",
+   "url": "https://www.kernel.org/"
+  },
+  {
+   "name": "FreeBSD",
+   "version": "15.2",
+   "date": "2026-12-15",
+   "url": "https://www.freebsd.org/"
+  },
+  {
+   "name": "NetBSD",
+   "version": "11.1",
+   "date": "2026-11-02",
+   "url": "https://www.netbsd.org/"
+  },
+  {
+   "name": "OpenBSD",
+   "version": "8.0",
+   "date": "2026-10-20",
+   "url": "https://www.openbsd.org/"
+  },
+  {
+   "name": "DragonFly BSD",
+   "version": "6.4.2",
+   "date": "2025-05-09",
+   "url": "https://www.dragonflybsd.org/"
+  }
+ ],
+ "news": [
+  {
+   "date": "2026-12-24",
+   "tag": "linux",
+   "title": "Mold 3.1 links for macOS and Windows",
+   "note": "The fast linker is no longer just an ELF thing.",
+   "source": "Phoronix",
+   "url": "https://www.phoronix.com/news/Mold-3.1-Linker"
+  },
+  {
+   "date": "2026-12-23",
+   "tag": "linux",
+   "title": "Linux 7.5 drops most 32-bit ARM board files",
+   "note": "Same pull adds Apple M4 Pro, M4 Max and M5 support.",
+   "source": "Phoronix",
+   "url": "https://www.phoronix.com/news/Linux-7.5-SoC"
+  },
+  {
+   "date": "2026-12-23",
+   "tag": "linux",
+   "title": "Stable kernels 7.3.11 and 6.18.71 are out",
+   "note": "Fixes across the tree. Upgrade if you run either series.",
+   "source": "LWN",
+   "url": "https://lwn.net/Articles/1115828/"
+  },
+  {
+   "date": "2026-12-23",
+   "tag": "linux",
+   "title": "GNU Coreutils 9.13 released",
+   "note": "Mostly speed work.",
+   "source": "Phoronix",
+   "url": "https://www.phoronix.com/news/GNU-Coreutils-9.13"
+  },
+  {
+   "date": "2026-12-23",
+   "tag": "freebsd",
+   "title": "HyprBSD moves to FreeBSD 15.2",
+   "note": "Upgrades in place and can roll back to 15.1 if it goes wrong.",
+   "source": "BSD Weekly",
+   "url": "https://bsdweekly.com/"
+  },
+  {
+   "date": "2026-12-22",
+   "tag": "linux",
+   "title": "Linux 7.3 is the 2026 long-term kernel",
+   "note": "Maintained until at least October 2028. 7.4 did not get picked.",
+   "source": "Phoronix",
+   "url": "https://www.phoronix.com/news/Linux-7.3-LTS-Confirmed"
+  },
+  {
+   "date": "2026-12-22",
+   "tag": "linux",
+   "title": "548 kernel CVEs published in one day",
+   "note": "One is a 14-year-old TUN bug that can leak kernel memory to local users.",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
+  },
+  {
+   "date": "2026-12-22",
+   "tag": "linux",
+   "title": "openSUSE votes in an elected steering committee",
+   "note": "81.3% said yes.",
+   "source": "LWN",
+   "url": "https://lwn.net/Articles/1115784/"
+  },
+  {
+   "date": "2026-12-21",
+   "tag": "linux",
+   "title": "OpenWrt 25.12.7 fixes a root hole in its web server",
+   "note": "Anyone who could reach the web interface could run commands as root. Update your router.",
+   "source": "LWN",
+   "url": "https://lwn.net/Articles/1115634/"
+  },
+  {
+   "date": "2026-12-20",
+   "tag": "linux",
+   "title": "Linux 7.4 released",
+   "note": "Last mainline kernel of 2026. HDMI 2.1 is on by default for AMD GPUs.",
+   "source": "Phoronix",
+   "url": "https://www.phoronix.com/news/Linux-7.4-Released"
+  },
+  {
+   "date": "2026-12-17",
+   "tag": "dragonfly",
+   "title": "DragonFly BSD 6.6-rc1 tagged",
+   "note": "First new release series since 6.4 in 2022. HAMMER2 and AMD graphics work included.",
+   "source": "Phoronix",
+   "url": "https://www.phoronix.com/news/DragonFlyBSD-6.6-RC1"
+  },
+  {
+   "date": "2026-12-17",
+   "tag": "openbsd",
+   "title": "OpenBSD randomizes the kernel address space",
+   "note": "Commit covers the 64-bit architectures.",
+   "source": "OpenBSD Journal",
+   "url": "https://undeadly.org/cgi?action=article;sid=20261217090450"
+  },
+  {
+   "date": "2026-12-17",
+   "tag": "openbsd",
+   "title": "OpenBSD errata for 8.0 and 7.9",
+   "note": "Security patches for expat, syslogd and libc authentication.",
+   "source": "OpenBSD",
+   "url": "https://www.openbsd.org/errata80.html"
+  },
+  {
+   "date": "2026-12-15",
+   "tag": "freebsd",
+   "title": "FreeBSD 15.2-RELEASE available",
+   "note": "Packaged base is now the recommended install. 15.1 support ends 31 March 2027.",
+   "source": "FreeBSD",
+   "url": "https://www.freebsd.org/news/newsflash/#2026-12-15:1"
+  },
+  {
+   "date": "2026-12-08",
+   "tag": "openbsd",
+   "title": "WPA3 enabled in OpenBSD-current",
+   "note": "Landed in net80211 after a run of commits.",
+   "source": "OpenBSD Journal",
+   "url": "https://undeadly.org/cgi?action=article;sid=20261208120403"
+  },
+  {
+   "date": "2026-12-06",
+   "tag": "openbsd",
+   "title": "OpenSSH gains ES384 FIDO keys",
+   "note": "Pick ecdsa384-sk in ssh-keygen.",
+   "source": "OpenBSD Journal",
+   "url": "https://undeadly.org/cgi?action=article;sid=20261206140058"
+  },
+  {
+   "date": "2026-11-02",
+   "tag": "netbsd",
+   "title": "NetBSD 11.1 available",
+   "note": "First update to the 11 series.",
+   "source": "NetBSD",
+   "url": "https://www.netbsd.org/changes/#netbsd11.1"
+  },
+  {
+   "date": "2026-10-20",
+   "tag": "openbsd",
+   "title": "OpenBSD 8.0 released",
+   "note": "Up to 64 vCPUs per VM and first support for Intel Arc A-series cards.",
+   "source": "Phoronix",
+   "url": "https://phoronix.com/news/OpenBSD-8.0-Released"
+  },
+  {
+   "date": "2026-09-15",
+   "tag": "netbsd",
+   "title": "NetBSD 10.2 available",
+   "note": "",
+   "source": "NetBSD",
+   "url": "https://www.netbsd.org/changes/#netbsd10.2"
+  },
+  {
+   "date": "2026-08-31",
+   "tag": "netbsd",
+   "title": "NetBSD 9.5 is out and the 9 branch is done",
+   "note": "Last one for netbsd-9.",
+   "source": "NetBSD",
+   "url": "https://www.netbsd.org/changes/#netbsd9.5"
+  },
+  {
+   "date": "2026-07-30",
+   "tag": "netbsd",
+   "title": "NetBSD 11.0 available",
+   "note": "",
+   "source": "NetBSD",
+   "url": "https://www.netbsd.org/changes/#netbsd11.0"
+  }
+ ]
+}
