@@ -1,6 +1,11 @@
 #include "idt.h"
+#include "console.h"
 
 static struct idt_entry idt[256];
+
+static void divide_error(void) {
+
+}
 
 void idt_init(void) {
     struct idt_ptr ptr;
@@ -12,3 +17,4 @@ void idt_init(void) {
         "m"(ptr)
     );
 }
+
